@@ -1,36 +1,35 @@
-# Soal Branching Flowgorithm (Total 100)
+# Soal Fungsi Rekursif (Total 100)
 
-Buatlah satu algoritma di Flowgorithm untuk kasus berikut:
+Buatlah satu algoritma di Flowgorithm yang melibatkan **fungsi rekursif** untuk kasus berikut:
 
-## Soal
+## Permasalahan 
 
-Sebuah program menerima input dua buah bilangan bulat dari user.
-Program harus melakukan hal berikut:
+Sebuah program menerima input sebuah **bilangan bulat positif** (N) dari user.
+Program harus membuat sebuah **fungsi rekursif** bernama `HitungRekursif` untuk melakukan hal-hal berikut.
 
-### Bagian A (30 poin)
+### Bagian A: Pendefinisian Fungsi (30 poin)
 
-Menentukan dan menampilkan apakah masing-masing bilangan tersebut genap atau ganjil.
+Definisikan fungsi rekursif `HitungRekursif` yang menerima satu parameter bilangan bulat positif, misal `angka`, dan mengembalikan (return) sebuah nilai bilangan bulat.
 
-### Bagian B (40 poin)
+### Bagian B: Kasus Basis dan Rekursif (40 poin)
 
-Menentukan dan menampilkan bilangan mana yang lebih besar, atau tampilkan pesan jika keduanya sama besar.
+Dalam fungsi `HitungRekursif`:
+* **Kasus Basis (Base Case):** Jika `angka` adalah 1, fungsi mengembalikan nilai 1.
+* **Kasus Rekursif (Recursive Case):** Jika `angka` lebih besar dari 1, fungsi mengembalikan hasil penjumlahan `angka` dengan pemanggilan fungsi rekursif `HitungRekursif` untuk nilai `angka - 1`.
 
-### Bagian C (30 poin)
+ **Catatan:** Fungsi ini akan menghitung jumlah deret bilangan dari 1 hingga $N$ (misalnya, $1 + 2 + 3 + \dots + N$).
 
-Jika kedua bilangan genap, tampilkan hasil penjumlahan keduanya.
-Jika kedua bilangan ganjil, tampilkan hasil perkalian keduanya.
-Jika satu genap dan satu ganjil, tampilkan pesan "Berbeda jenis".
+### Bagian C: Pemanggilan dan Tampilan (30 poin)
+
+Pada program utama (**`Main`**), panggil fungsi `HitungRekursif` dengan bilangan bulat positif yang diinput ($N$) dan tampilkan hasilnya.
 
 ---
 
 ### Input
 
-User memasukkan dua buah bilangan bulat, misal:
+User memasukkan satu buah bilangan bulat positif, misal:
 
-```text
-Masukkan bilangan pertama: 4
-Masukkan bilangan kedua: 7
-```
+Masukkan bilangan bulat positif (N): 5
 
 ### Expected Output
 
@@ -40,55 +39,36 @@ Contoh output untuk beberapa kasus:
 
 Input:
 
-```text
-4
-7
-```
+5
 
 Output:
 
-```text
-Bilangan pertama: Genap
-Bilangan kedua: Ganjil
-Bilangan kedua lebih besar
-Berbeda jenis
-```
+Bilangan yang dimasukkan (N): 5
+Hasil perhitungan rekursif (1+2+3+4+5): 15
 
 #### Contoh 2
 
 Input:
 
-```text
-6
-2
-```
+1
 
 Output:
 
-```text
-Bilangan pertama: Genap
-Bilangan kedua: Genap
-Bilangan pertama lebih besar
-Hasil penjumlahan: 8
-```
+Bilangan yang dimasukkan (N): 1
+Hasil perhitungan rekursif (1): 1
 
 #### Contoh 3
 
 Input:
 
-```text
-5
-5
-```
+3
 
 Output:
 
-```text
-Bilangan pertama: Ganjil
-Bilangan kedua: Ganjil
-Kedua bilangan sama besar
-Hasil perkalian: 25
-```
+Bilangan yang dimasukkan (N): 3
+Hasil perhitungan rekursif (1+2+3): 6
 
 ---
-Kerjakan dan simulasikan algoritma di Flowgorithm, lalu simpan file .fprg hasil pekerjaan Anda
+
+
+

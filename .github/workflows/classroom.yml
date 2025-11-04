@@ -1,11 +1,9 @@
 name: Autograding Tests
-
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-
 permissions:
   checks: write
   actions: read
@@ -19,108 +17,99 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: test-branching-01
-        id: test-branching-01
+      # --- TEST 1 ---
+      - name: test-recursive-01
+        id: test-recursive-01
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: test-branching-01
-          setup-command: make compile
-          command: make -s test
+          test-name: test-recursive-01
+          setup-command: javac TFUNC.java
+          command: java TFUNC
           input: |
-            4
-            7
+            5
           expected-output: |
-            Bilangan pertama: Genap
-            Bilangan kedua: Ganjil
-            Bilangan kedua lebih besar
-            Berbeda jenis
+            Bilangan yang dimasukkan (N): 5
+            Hasil perhitungan rekursif (1+2+3+4+5): 15
           comparison-method: exact
-          timeout: 2
+          timeout: 3
           max-score: 20
 
-      - name: test-branching-02
-        id: test-branching-02
+      # --- TEST 2 ---
+      - name: test-recursive-02
+        id: test-recursive-02
         uses: classroom-resources/autograding-io-grader@v1
         with:
-          test-name: test-branching-02
-          setup-command: make compile
-          command: make -s test
+          test-name: test-recursive-02
+          setup-command: javac TFUNC.java
+          command: java TFUNC
+          input: |
+            1
+          expected-output: |
+            Bilangan yang dimasukkan (N): 1
+            Hasil perhitungan rekursif (1): 1
+          comparison-method: exact
+          timeout: 3
+          max-score: 20
+
+      # --- TEST 3 ---
+      - name: test-recursive-03
+        id: test-recursive-03
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: test-recursive-03
+          setup-command: javac TFUNC.java
+          command: java TFUNC
+          input: |
+            3
+          expected-output: |
+            Bilangan yang dimasukkan (N): 3
+            Hasil perhitungan rekursif (1+2+3): 6
+          comparison-method: exact
+          timeout: 3
+          max-score: 20
+
+      # --- TEST 4 ---
+      - name: test-recursive-04
+        id: test-recursive-04
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: test-recursive-04
+          setup-command: javac TFUNC.java
+          command: java TFUNC
+          input: |
+            4
+          expected-output: |
+            Bilangan yang dimasukkan (N): 4
+            Hasil perhitungan rekursif (1+2+3+4): 10
+          comparison-method: exact
+          timeout: 3
+          max-score: 20
+
+      # --- TEST 5 ---
+      - name: test-recursive-05
+        id: test-recursive-05
+        uses: classroom-resources/autograding-io-grader@v1
+        with:
+          test-name: test-recursive-05
+          setup-command: javac TFUNC.java
+          command: java TFUNC
           input: |
             6
-            2
           expected-output: |
-            Bilangan pertama: Genap
-            Bilangan kedua: Genap
-            Bilangan pertama lebih besar
-            Hasil penjumlahan: 8
+            Bilangan yang dimasukkan (N): 6
+            Hasil perhitungan rekursif (1+2+3+4+5+6): 21
           comparison-method: exact
-          timeout: 2
+          timeout: 3
           max-score: 20
 
-      - name: test-branching-03
-        id: test-branching-03
-        uses: classroom-resources/autograding-io-grader@v1
-        with:
-          test-name: test-branching-03
-          setup-command: make compile
-          command: make -s test
-          input: |
-            5
-            5
-          expected-output: |
-            Bilangan pertama: Ganjil
-            Bilangan kedua: Ganjil
-            Kedua bilangan sama besar
-            Hasil perkalian: 25
-          comparison-method: exact
-          timeout: 2
-          max-score: 20
-
-      - name: test-branching-04
-        id: test-branching-04
-        uses: classroom-resources/autograding-io-grader@v1
-        with:
-          test-name: test-branching-04
-          setup-command: make compile
-          command: make -s test
-          input: |
-            2
-            8
-          expected-output: |
-            Bilangan pertama: Genap
-            Bilangan kedua: Genap
-            Bilangan kedua lebih besar
-            Hasil penjumlahan: 10
-          comparison-method: exact
-          timeout: 2
-          max-score: 20
-
-      - name: test-branching-05
-        id: test-branching-05
-        uses: classroom-resources/autograding-io-grader@v1
-        with:
-          test-name: test-branching-05
-          setup-command: make compile
-          command: make -s test
-          input: |
-            9
-            4
-          expected-output: |
-            Bilangan pertama: Ganjil
-            Bilangan kedua: Genap
-            Bilangan pertama lebih besar
-            Berbeda jenis
-          comparison-method: exact
-          timeout: 2
-          max-score: 20
-
+      # --- REPORTER ---
       - name: Autograding Reporter
         uses: classroom-resources/autograding-grading-reporter@v1
         env:
-          TEST-BRANCHING-01_RESULTS: "${{steps.test-branching-01.outputs.result}}"
-          TEST-BRANCHING-02_RESULTS: "${{steps.test-branching-02.outputs.result}}"
-          TEST-BRANCHING-03_RESULTS: "${{steps.test-branching-03.outputs.result}}"
-          TEST-BRANCHING-04_RESULTS: "${{steps.test-branching-04.outputs.result}}"
-          TEST-BRANCHING-05_RESULTS: "${{steps.test-branching-05.outputs.result}}"
+          TEST-RECURSIVE-01_RESULTS: "${{steps.test-recursive-01.outputs.result}}"
+          TEST-RECURSIVE-02_RESULTS: "${{steps.test-recursive-02.outputs.result}}"
+          TEST-RECURSIVE-03_RESULTS: "${{steps.test-recursive-03.outputs.result}}"
+          TEST-RECURSIVE-04_RESULTS: "${{steps.test-recursive-04.outputs.result}}"
+          TEST-RECURSIVE-05_RESULTS: "${{steps.test-recursive-05.outputs.result}}"
         with:
-          runners: test-branching-01,test-branching-02,test-branching-03,test-branching-04,test-branching-05
+          runners: test-recursive-01,test-recursive-02,test-recursive-03,test-recursive-04,test-recursive-05
